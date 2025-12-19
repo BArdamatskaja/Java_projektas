@@ -35,6 +35,7 @@ public class ProjectServiceImpl implements ProjectService {
         Project updated = projectRepository.findById(id).orElseThrow(() -> new RuntimeException("Project doesn't found"));
     updated.setName(project.getName());
     updated.setDescription(project.getDescription());
+    updated.setStatus(project.getStatus());
     return projectRepository.save(updated);
     }
 
